@@ -90,15 +90,19 @@ for (let r = 0; r < outRows.length; r++) {
     const order = new Array(cells);
     for (let j = 0; j < cells; j++) order[j] = j * 2;
     order.sort((a, b) => remap[flat[a]] - remap[flat[b]]);
+    // Commas before a cell at position p: p for the first cell (that many
+    // empty fields lead), p minus the previous cell's position after that
+    // (one separator plus one per empty field between). Trailing commas
+    // fill the line out to nCols fields; an all-empty row is nCols-1 commas.
     let line = '';
     let pos = 0;
     for (let j = 0; j < cells; j++) {
       const at = order[j];
       const p = remap[flat[at]];
       line += ','.repeat(p - pos) + flat[at + 1];
-      pos = p + 1;
+      pos = p;
     }
-    parts[r + 1] = line + ','.repeat(nCols - pos) + '\n';
+    parts[r + 1] = line + ','.repeat(nCols - 1 - pos) + '\n';
   }
 }
 
